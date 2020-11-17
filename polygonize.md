@@ -77,7 +77,7 @@ polygonize(verts, firstVertIndex, numVerts, holesInfo=None, height=0.0, tan=0.0,
   <tr>
     <td valign="top"><i>mergeRange</td>
     <td>
-        <code>skeletonize()</code> sometimes produces clusters of vertices that are close together. These get merged into one vertice, for all pairs of vertices, that are within a square of width <code>mergeRange</code> and where the Manhattan distance between such pairs is less than <code>5*mergeRange</code>. The default value of <code>mergeRange</code> is 0.15.
+        [[skeletonize()|skeletonize]] sometimes produces clusters of vertices that are close together. These get merged into one vertice, for all pairs of vertices, that are within a square of width <code>mergeRange</code> and where the Manhattan distance between such pairs is less than <code>5*mergeRange</code>. The default value of <code>mergeRange</code> is 0.15.
     </td>
   </tr>
 </table> 
