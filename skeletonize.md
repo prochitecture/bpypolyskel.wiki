@@ -2,7 +2,7 @@
 
 `skeletonize()` computes the straight skeleton of a polygon. It accepts a simple description of the contour of a footprint polygon, including those of evetual holes, and returns the nodes and edges of its straight skeleton.
 
-The polygon is expected as a list of contours, where every contour is a list of edges of type `Edge2` (imported from `bpyeuclid`). The outer contour of the polyigon is the first list of in the list of contours and is expected in counterclockwise order. In the right-handed coordinate system, seen from top, the polygon is on the left of its contour.
+The polygon is expected as a list of contours, where every contour is a list of edges of type `Edge2` (imported from `bpyeuclid`). The outer contour of the polygon is the first list of in the list of contours and is expected in counterclockwise order. In the right-handed coordinate system, seen from top, the polygon is on the left of its contour.
 
 If the footprint has holes, their contours are expected as lists of their edges, following the outer contour of the polygon. Their edges are in clockwise order, seen from top, the polygon is on the left of the hole's contour.
 
