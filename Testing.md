@@ -92,7 +92,7 @@ Execute the command:
 blender -b -P path/to/bpypolyskel/misc/generate_pytest_scripts.py
 ```
 
-The resulting automated tests will be generated to directory specified for the entry _outputDir_ in the file _config_generate_pytest_scripts.txt_.
+The resulting automated tests will be generated in the directory specified for the entry _outputDir_ in the file _config_generate_pytest_scripts.txt_.
 
 Note that it's also possible to generate scripts for debugging rather than automated tests. The entries _outputTemplate_ and _outputFileNamePrefix_ in the file _config_generate_pytest_scripts.txt_ should have the following values for that:
 ```
