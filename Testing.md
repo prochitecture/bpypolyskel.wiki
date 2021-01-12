@@ -1,25 +1,37 @@
-### Introduction
+## Introduction
 There are more than 150 automated tests supplied with the library. The tests are located in two directories:
 * [tests](https://github.com/prochitecture/bpypolyskel/tree/master/tests): the tests generated out of OpenStreetMap footprints located at [misc/testing/osm/tests](https://github.com/prochitecture/bpypolyskel/tree/master/misc/testing/osm/tests)
 * [tests_special](https://github.com/prochitecture/bpypolyskel/tree/master/tests_special): the tests created manually to test rectangular footprints
 
 It's required to install _pytest_ and a couple of plugins for it to run the automated tests
 
-### Installation
+## Installation
 ```
 pip install -U pytest
 pip install pytest-timeout
 pip install pytest-dependency
 ```
 
-### Running the tests
+## Running the tests
 ```
 cd path/to/bpypolyskel
 python -m pytest tests
 python -m pytest tests_special
 ```
 
-### Generating tests out of OpenStreetMap footprints
+## Generating tests out of OpenStreetMap footprints
+
+The process can be divided into 3 parts:
+* Getting OSM id of the footprints
+* Downloading OSM footprints for the given ids
+* Actually generating the automated tests for the OSM footprints
+
+The open source [Blender-OSM](https://github.com/vvoovv/blender-osm) addon for Blender is required to generate the automated tests out of OpenStreetMap footprints.
+
+### Getting OSM id of the footprints
+
+The automated tests in the [tests](https://github.com/prochitecture/bpypolyskel/tree/master/tests) directory were generated for the OpenStreetMap footprints with the hipped roof for which the _bpypolyskel_ library failed during the course of its development. Check _Enable experimental features_ in preferences of the Blender-OSM addon. Set the path to [blender-osm/setup/test_hipped.py](https://github.com/vvoovv/blender-osm/blob/release/setup/test_hipped.py) in the field _Setup script_ at the bottom of the Blender-OSM panel. Set the area of the OSM server or the path to an OSM file and press the button _import_. A log file will be written to D:\tmp\log.txt for the OSM footprints with the hipped roof for which the _bpypolyskel_ library failed. A log file has the following structure:
+
 
 Uncomment the following lines in the modules [action/volume/roof_hipped.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped.py) and [action/volume/roof_hipped_multi.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped_multi.py)
 
