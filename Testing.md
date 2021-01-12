@@ -48,7 +48,7 @@ For example:
 It's possible to add osm ids manually to the log file using the structure above. Use the string _custom_ as the problem description.
 
 ### Downloading OSM footprints for the given ids
-To download OSM footprints for the ids in the give log file execute:
+To download OSM footprints for the ids in the log file execute:
 ```
 python path/to/bpypolyskel/misc/get_osm_files.py --log path/to/log/file --outputDir path/to/output/directory/for/osm/files
 ```
