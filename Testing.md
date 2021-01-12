@@ -69,6 +69,25 @@ return
 ```
 in the middle of the modules.
 
+Paste the following line to a new text file and edit the entries for _blosmPath_, _osmFilesDir_, _outputDir_, _assetsDir_. Note that _double backslash \\_ must be used as the path separator on Windows.
+```json
+{
+"blosmPath": "path/to/blender-osm",
+"osmFilesDir": "path/to/osm/files",
+"outputDir": "path/to/output/directory/for/automated/tests",
+"assetsDir": "path/to/assets/directory/for/blender-osm",
+"outputTemplate": "test_bpypolyskel.py.template",
+"outputFileNamePrefix": "test_"
+}
+```
+Save the resulting file under the name _config_generate_pytest_scripts.txt_ somewhere on your hard drive.
+
+Open a command line application and _cd_ to the directory where the file _config_generate_pytest_scripts.txt_ was saved.
+
+Execute the command:
+
 ```
 blender -b -P path/to/bpypolyskel/misc/generate_pytest_scripts.py
 ```
+
+The resulting automated tests will be generated to directory specified for the entry _outputDir_ in the file _config_generate_pytest_scripts.txt_.
