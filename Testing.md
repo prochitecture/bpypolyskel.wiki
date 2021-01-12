@@ -1,5 +1,5 @@
 ## Introduction
-There are more than 150 automated tests supplied with the library. The tests are located in two directories:
+There are more than 150 automated tests supplied with the _bpypolyskel_ library. The tests are located in two directories:
 * [tests](https://github.com/prochitecture/bpypolyskel/tree/master/tests): the tests generated out of OpenStreetMap footprints located at [misc/testing/osm/tests](https://github.com/prochitecture/bpypolyskel/tree/master/misc/testing/osm/tests)
 * [tests_special](https://github.com/prochitecture/bpypolyskel/tree/master/tests_special): the tests created manually to test rectangular footprints
 
