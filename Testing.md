@@ -54,7 +54,9 @@ A separate OSM file will be downloaded for each id in the log file.
 
 ### Actually generating the automated tests for the OSM footprints
 
-Uncomment the following lines in the modules [action/volume/roof_hipped.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped.py) and [action/volume/roof_hipped_multi.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped_multi.py)
+It is required to run Blender with the Bledner-OSM addon in the command line mode to finish the task. Some changes are also required in the code of the Blender-OSM addon. One can revert the changes in the code after accomplishing the task.
+
+Uncomment the following lines in the modules [action/volume/roof_hipped.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped.py) and [action/volume/roof_hipped_multi.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped_multi.py) of the Blender-OSM addon:
 
 ```python
 from util.debug import dumpInputHippedRoof
@@ -65,4 +67,8 @@ and
 dumpInputHippedRoof(verts, firstVertIndex, numPolygonVerts, None, unitVector)
 return
 ```
-in the middle of the modules
+in the middle of the modules.
+
+```
+blender -b -P path/to/bpypolyskel/misc/generate_pytest_scripts.py
+```
