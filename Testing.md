@@ -32,7 +32,7 @@ The open source [Blender-OSM](https://github.com/vvoovv/blender-osm) addon for B
 
 The automated tests in the [tests](https://github.com/prochitecture/bpypolyskel/tree/master/tests) directory were generated for the OpenStreetMap footprints with the hipped roof for which the _bpypolyskel_ library failed during the course of its development.
 
-Check _Enable experimental features_ in preferences of the Blender-OSM addon. Set the path to [blender-osm/setup/test_hipped.py](https://github.com/vvoovv/blender-osm/blob/release/setup/test_hipped.py) in the field _Setup script_ at the bottom of the Blender-OSM panel. Set the area of the OSM server or the path to an OSM file and press the button _import_. A log file will be written to D:\tmp\log.txt for the OSM footprints with the hipped roof for which the _bpypolyskel_ library failed. A log file has the following structure:
+Check _Enable experimental features_ in preferences of the Blender-OSM addon. Set the path to [blender-osm/setup/test_hipped.py](https://github.com/vvoovv/blender-osm/blob/release/setup/test_hipped.py) in the field _Setup script_ at the bottom of the Blender-OSM panel. Set an area for the OSM server or the path to an OSM file and press the button _import_. A log file will be written to D:\tmp\log.txt for the OSM footprints with the hipped roof for which the _bpypolyskel_ library failed. A log file has the following structure:
 ```
 <osm-id>|<way or relation>|<problem description>
 ```
