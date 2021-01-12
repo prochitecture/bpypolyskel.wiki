@@ -43,10 +43,16 @@ For example:
 
 ```
 
-It's possible to add osm ids manually to the log file using the structure above. Use the string _custom_ as the problem description
+It's possible to add osm ids manually to the log file using the structure above. Use the string _custom_ as the problem description.
 
 ### Downloading OSM footprints for the given ids
+To download OSM footprints for the ids in the give log file execute:
+```
+python path/to/bpypolyskel/misc/get_osm_files.py --log path/to/log/file --outputDir path/to/output/directory/for/osm/files
+```
+A separate OSM file will be downloaded for each id in the log file.
 
+### Actually generating the automated tests for the OSM footprints
 
 Uncomment the following lines in the modules [action/volume/roof_hipped.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped.py) and [action/volume/roof_hipped_multi.py](https://github.com/vvoovv/blender-osm/blob/dev/action/volume/roof_hipped_multi.py)
 
