@@ -71,7 +71,7 @@ return
 ```
 in the middle of the modules.
 
-Paste the following line to a new text file and edit the entries for _blosmPath_, _osmFilesDir_, _outputDir_, _assetsDir_. Note that _double backslash \\_ must be used as the path separator on Windows.
+Paste the following line to a new text file and edit the entries for _blosmPath_, _osmFilesDir_, _outputDir_, _assetsDir_. Note that double backslash `\\` must be used as the path separator on Windows.
 ```json
 {
 "blosmPath": "path/to/blender-osm",
