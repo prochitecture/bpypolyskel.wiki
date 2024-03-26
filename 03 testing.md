@@ -1,25 +1,26 @@
-## Introduction
+# 3. Testing
+## 3.1. Introduction
 There are more than 150 automated tests supplied with the _bpypolyskel_ library. The tests are located in two directories:
 * [tests](https://github.com/prochitecture/bpypolyskel/tree/master/tests): the tests generated out of OpenStreetMap footprints with the hipped roof; the OSM footprints are located at [misc/testing/osm/tests](https://github.com/prochitecture/bpypolyskel/tree/master/misc/testing/osm/tests)
 * [tests_special](https://github.com/prochitecture/bpypolyskel/tree/master/tests_special): the tests created manually to test rectangular footprints
 
 It's required to install _pytest_ and a couple of plugins for it to run the automated tests
 
-## Installation
+## 3.2. Installation
 ```
 pip install -U pytest
 pip install pytest-timeout
 pip install pytest-dependency
 ```
 
-## Running the tests
+## 3.3. Running the tests
 ```
 cd path/to/bpypolyskel
 python -m pytest tests
 python -m pytest tests_special
 ```
 
-## Generating tests out of OpenStreetMap footprints
+## 3.4. Generating tests out of OpenStreetMap footprints
 
 The process can be divided into 3 parts:
 * Getting OSM id of the footprints

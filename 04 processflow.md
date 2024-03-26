@@ -1,8 +1,8 @@
-# Process Flow within polygonize() and skeletonize()
+# 4. Process Flow within polygonize() and skeletonize()
 
 This page is written for the developer who wants to contribute to this code, or wants to remember what he did some years ago. Many hints can be found in the code comments, but some parts of the process flow need a deeper description and/or drawings to be understood.
 
-## polygonize()
+## 4.1. polygonize()
 
 ##### Preprocessing
 
@@ -10,7 +10,7 @@ The arguments of the interface of `polygonize()` can be found in its [documentat
 
 ##### Skeletonization
 
-The list `edgeContours` with all shapes (outer contour and holes) is the only argument passed to the function `skeletonize()`. This function returns the straight skeleton of the footprint described in `edgeContours` and its process flow is [described below](#skeletonize). `skeletonize()` returns the skeleton as a list of subtrees (of type `Subtree`) of the straight skeleton. A `Subtree` contains the attributes `(source, height, sinks)`, where `source` is the node vertex, `height` is its distance to the nearest polygon edge, and `sinks` is a list of vertices connected to the node.
+The list `edgeContours` with all shapes (outer contour and holes) is the only argument passed to the function `skeletonize()`. This function returns the straight skeleton of the footprint described in `edgeContours` and its process flow is [described below](#overview-of-skeletonize()). `skeletonize()` returns the skeleton as a list of subtrees (of type `Subtree`) of the straight skeleton. A `Subtree` contains the attributes `(source, height, sinks)`, where `source` is the node vertex, `height` is its distance to the nearest polygon edge, and `sinks` is a list of vertices connected to the node.
 
 ##### Compute Skeleton Heights
 
@@ -40,7 +40,7 @@ The test face (red in the left image) is corrected by removing the spike vertex.
 
 The process of spike removal is repeated until no more spikes are found.
 
-## Overview of skeletonize()
+## 4.2. Overview of skeletonize()
 
 The basic data structure used by the algorithm is a *set of circular lists of active vertices* (SLAV). This structure stores a loop of vertices for outer boundary and for all holes and sub-polygons created during the straight skeleton computation. The basic elements of these lists are the classes `_LAVertex` and `_LAV`. The first is the container element of the double-linked list, the node. It contains the pointers to the previous and the next nodes. The latter holds the anchors of one such list. Both contain many additional methods, which will be discussed in detail during this description.
 

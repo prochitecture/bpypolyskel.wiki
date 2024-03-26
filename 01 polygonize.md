@@ -1,4 +1,4 @@
-# polygonize
+# 1. Polygonize
 
 `polygonize()` computes the faces of a hipped roof from  a footprint polygon of a building, skeletonized by a straight skeleton. It accepts a simple description of the vertices of the footprint polygon, including those of evetual holes, and returns a list of polygon faces. The best results are achieved by using the building dimensions in meters and by avoiding straight angle vertices.
 
@@ -7,7 +7,7 @@ The polygon is expected as a list of vertices in counterclockwise order. In a ri
 ```
 polygonize(verts, firstVertIndex, numVerts, holesInfo=None, height=0.0, tan=0.0, faces=None, unitVectors=None, mergeRange=0.15)
 ```
-## Arguments
+## 1.1. Arguments
 <table width=100% border="0">
   <tr>
     <th align="left" width=17%>Argument</th>
@@ -76,7 +76,7 @@ polygonize(verts, firstVertIndex, numVerts, holesInfo=None, height=0.0, tan=0.0,
 
 </table> 
 
-## Output
+## 1.2. Output
 <table width=100% border="0">
   <tr>
     <th align="left" width=17%>Value</th>

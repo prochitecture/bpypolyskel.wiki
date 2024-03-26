@@ -1,4 +1,4 @@
-# skeletonize
+# 2. Skeletonize
 
 `skeletonize()` computes the straight skeleton of a polygon. It accepts a simple description of the contour of a footprint polygon, including those of evetual holes, and returns the nodes and edges of its straight skeleton.
 
@@ -9,7 +9,7 @@ If the footprint has holes, their contours are expected as lists of their edges,
 ```
 skeletonize(edgeContours, mergeRange=0.15)
 ```
-## Arguments
+## 2.1. Arguments
 <table width=100% border="0">
   <tr>
     <th align="left" width=17%>Argument</th>
@@ -32,7 +32,7 @@ skeletonize(edgeContours, mergeRange=0.15)
   </tr>
 </table> 
 
-## Output
+## 2.2. Output
 <table width=100% border="0">
   <tr>
     <th align="left" width=17%>Value</th>
