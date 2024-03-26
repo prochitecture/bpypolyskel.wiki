@@ -10,7 +10,7 @@ The arguments of the interface of `polygonize()` can be found in its [documentat
 
 ##### Skeletonization
 
-The list `edgeContours` with all shapes (outer contour and holes) is the only argument passed to the function `skeletonize()`. This function returns the straight skeleton of the footprint described in `edgeContours` and its process flow is [described below](#overview-of-skeletonize()). `skeletonize()` returns the skeleton as a list of subtrees (of type `Subtree`) of the straight skeleton. A `Subtree` contains the attributes `(source, height, sinks)`, where `source` is the node vertex, `height` is its distance to the nearest polygon edge, and `sinks` is a list of vertices connected to the node.
+The list `edgeContours` with all shapes (outer contour and holes) is the only argument passed to the function `skeletonize()`. This function returns the straight skeleton of the footprint described in `edgeContours` and its process flow is [described below](#42-Overview-of-skeletonize). `skeletonize()` returns the skeleton as a list of subtrees (of type `Subtree`) of the straight skeleton. A `Subtree` contains the attributes `(source, height, sinks)`, where `source` is the node vertex, `height` is its distance to the nearest polygon edge, and `sinks` is a list of vertices connected to the node.
 
 ##### Compute Skeleton Heights
 
