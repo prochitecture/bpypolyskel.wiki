@@ -6,7 +6,7 @@ This page is written for the developer who wants to contribute to this code, or 
 
 ##### Preprocessing
 
-The arguments of the interface of `polygonize()` can be found in its [documentation](https://github.com/prochitecture/bpypolyskel/wiki/polygonize). A preprocessing part creates a Python list `edgeContours` of all the shapes (outer contour and holes) needed for skeletonization and graph construction. The outer contour egdes2D and the edges holeEdges of the holes are Python lists of the `Edge2` class, defined in *bpyeuclid.py*. The 2D center of gravity `center`of all vertices in `verts` is used to normalize them. It is subtracted from each vertex in the constructor of `Edge2`.
+The arguments of the interface of `polygonize()` can be found in its [documentation](https://github.com/prochitecture/bpypolyskel/wiki/polygonize). A preprocessing part creates a Python list `edgeContours` of all the shapes (outer contour and holes) needed for skeletonization and graph construction. The outer contour `edges2D` and the edges `holeEdges` of the holes are Python lists of the `Edge2` class, defined in *bpyeuclid.py*. The 2D center of gravity `center`of all vertices in `verts` is used to normalize them. It is subtracted from each vertex in the constructor of `Edge2`.
 
 ##### Skeletonization
 
