@@ -14,11 +14,11 @@ The most important method of `_LAVertex` is `next_event`. This method analyzes t
 
 #### The method `next_event()`
 
-The method creates always one or two edge events, as shown in the image below. If the vertex is reflex, an additional test my produce e split event. The method finally returns the event with the shortest distance (defined below).
+The method creates always one or two edge events, as shown in the image below. If the vertex is reflex, an additional test may produce a split event. The method finally returns the event with the shortest distance (defined below).
 
 <img src="images/edge_event.png" width="400">
 
-For each vertex _V<sub>i</sub>_, compute the intersections _i_prev_ and _i_next_ of its bisector _b<sub>i</sub>_ (red dotted line) with the bisectors _b<sub>i-1</sub>_ and _b<sub>i+1</sub>_, starting at the adjacent vertices _V<sub>i-1</sub>_ and  _V<sub>i+1</sub>_. Store each intersection point together with its distance to the corresponding edge line and its endpoints as an edge event (`_EdgeEvent`) and add it to the result list of `next_event`.
+For each vertex _V<sub>i</sub>_ compute the intersections _i_prev_ and _i_next_ of its bisector _b<sub>i</sub>_ (red dotted line) with the bisectors _b<sub>i-1</sub>_ and _b<sub>i+1</sub>_, starting at the adjacent vertices _V<sub>i-1</sub>_ and  _V<sub>i+1</sub>_. Store each intersection point together with its distance to the corresponding edge line and its endpoints as an edge event (`_EdgeEvent`) and add it to the result list of `next_event`.
 
 If the vertex _V_ is reflex, sometimes an additional event can be created. The first step is to find a candidate vertex point _B_ and a corresponding opposite edge, as shown below.
 
