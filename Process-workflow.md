@@ -4,19 +4,19 @@ This page is written for the developer who wants to contribute to this code, or 
 
 ## 4.1. polygonize()
 
-##### Preprocessing
+#### Preprocessing
 
 The arguments of the interface of `polygonize()` can be found in its [documentation](https://github.com/prochitecture/bpypolyskel/wiki/polygonize). A preprocessing part creates a Python list `edgeContours` of all the shapes (outer contour and holes) needed for skeletonization and graph construction. The outer contour `edges2D` and the edges `holeEdges` of the holes are Python lists of the `Edge2` class, defined in *bpyeuclid.py*. The 2D center of gravity `center`of all vertices in `verts` is used to normalize them. It is subtracted from each vertex in the constructor of `Edge2`.
 
-##### Skeletonization
+#### Skeletonization
 
 The list `edgeContours` with all shapes (outer contour and holes) is the only argument passed to the function `skeletonize()`. This function returns the straight skeleton of the footprint described in `edgeContours` and its process flow is [described below](#42-Overview-of-skeletonize). `skeletonize()` returns the skeleton as a list of subtrees (of type `Subtree`) of the straight skeleton. A `Subtree` contains the attributes `(source, height, sinks)`, where `source` is the node vertex, `height` is its distance to the nearest polygon edge, and `sinks` is a list of vertices connected to the node.
 
-##### Compute Skeleton Heights
+#### Compute Skeleton Heights
 
 In a next step, the heights of all skeleton nodes are computed, based on the input arguments `height` and `tan` of `polygonize()`. This computation is described in [issue #4](https://github.com/prochitecture/bpypolyskel/issues/4) of the repo. Then the Python list `verts`, also an input argument, is extended by these nodes.
 
-##### Building the Graph of Faces
+#### Building the Graph of Faces
 
 A graph with all nodes (original vertices of the outer contour, holes and skeleton nodes) and their egdes is constructed in the class `poly2FacesGraph`, defined in *poly2FacesGraph.py*. The nodes are stored as their index in the extended vertex list `verts` and the edges as tuples of the these indices. Special attention must be paid to whether the sinks of the skeleton `Subtrees` are polygon vertices or skeleton nodes. The neighbors of each node in the graph must be sorted by their angles to allow counter-clockwise ordering of the edges. The function `circular_embedding()` in `poly2FacesGraph` constructs this embedding.
 
@@ -24,7 +24,7 @@ The extraction of the faces in the method `faces()` starts with the collection o
 
 Finally, some post-processing is required. If one of the vertices of a face is an original vertex of the outer contour or one of the holes, the order in the face is rotated, so that such a vertex becomes the first index in the face. Faces, that are actually the perimeter or one of the holes are eliminated. The final list of faces is returned to `faces3D` in `polygonize()`.
 
-##### Post-processing: Spike Removal
+#### Post-processing: Spike Removal
 
 Sometimes, the skeletonization algorithm returns edges, that result in a spike in a face. Such spikes may appear in two flavors, depending on the order in which the faces are tested, they can point to the outside of the face or to the inside of the face:
 
