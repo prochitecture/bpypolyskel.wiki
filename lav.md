@@ -12,7 +12,7 @@ Instances of `_LAVertex` form the nodes of the list of active vertices in a `_LA
 
 The most important method of `_LAVertex` is `next_event`. This method analyzes the vertex and its edges and yields an edge event (`_EdgeEvent`), if the vertex is not reflex, or, possibly, a split event (`_SplitEvent`), if the vertex is reflex.
 
-##### The method `next_event()`
+#### The method `next_event()`
 
 The method creates always one or two edge events, as shown in the image below. If the vertex is reflex, an additional test my produce e split event. The method finally returns the event with the shortest distance (defined below).
 
