@@ -18,4 +18,20 @@ The blue edges in the image on the right are the correct edges of the skeleton. 
 
 #### Detection
 
-A separate function `detectDormers` is used to detect dormers.
+The function `detectDormers` is used to detect dormers. The angles between consecutive egdes are measured by the cross-product of their unit-vectors. A string `sequence` of characters is generated. If the cross-product `cp > 0.99`, we have a left turn and the character '_L_' is inserted in `sequence`. If `cp < -0.99`, a right turn produces a '_R_', otherwise a '_0_' is inserted. The sequence _RLLR_ is detected by string pattern matching with the pattern `r"(?=(RLLR))"`, using positive lookahead to find overlapping patterns.
+
+The matching pattern in `sequence` may overlap at the ends, such as <ins>LR</ins>LL000LL00<ins>RL</ins>, because the contour is circular. Therefore, the pattern matching is done in a string of two concatenated sequences. Now, the pattern matches somewhere in the middle, but still starts in the first half: LRLL000LL00<ins>RLLR</ins>LL000LL00RL.
+
+Not all dormers are allowed to be processed. The first filter excludes dormers that share vertices (left image) or form the complete polygon (right image).
+
+<img src="images/dormer_event04.png" height="200"> <img src="images/dormer_event05.png" height="200">
+
+In addition, the following restrictions apply:
+
+* The base width (edge between the '_L_') of the dormer is limited to 10 meters.
+* The square lengths of the edge  _d<sub>1</sub>_ into and _d<sub>2</sub>_ out of the dormer must be approximately equal. This is achieved by limiting the contrast to _abs_(_d<sub>1</sub>_-_d<sub>2</sub>_)/(_d<sub>1</sub>_+_d<sub>2</sub>_) < 0.35.
+* The edges on both sides of the dormer (the orange lines in the dormer wave image above, which will be merged later) must have a minimum length, depending on the direction of the rotation at their far ends. If they turn to the left ('_L_'), they must be at least 1.5 times the length of the base width, otherwise 0.125 of this length is sufficient. This is necessary to avoid conflicts with other skeleton edges.
+
+If all these conditions are met, a dormer sequence is accepted and stored by the indices _k_ to _k+3_ of the vertices and half the base width _w_ of the dormer, as shown below. A polygon may contain multiple dormers stored in the list `dormers`.
+
+<img src="images/dormer_event06.png" width="300">
