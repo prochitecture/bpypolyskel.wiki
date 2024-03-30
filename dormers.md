@@ -6,7 +6,7 @@ The detection of dormers and the construction of their events (`DormerEvent`) is
 
 Typically, dormers have four vertices with a sequence of right - left - left - right turns (*RLLR* ) in counterclockwise order and by angles of nearly 90°, as shown below.
 
-<img src="images/dormer_event01.png" width="400">
+<img src="images/dormer_event01.png" width="300">
 
 This leads to a special effect during wave propagation, which is illustrated below. The vertices of the dormer move along their bisectors to the inside of the polygon (on the left, dotted lines with arrows), until they meet somewhere in the middle. The green lines merge into a single line that forms one of the edges of the skeleton. The orange lines merge into a single line that moves then upwards.
 
