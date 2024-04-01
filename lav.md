@@ -28,6 +28,6 @@ All line segments _edge_ of the original polygon are traversed and tested if the
 
 <img src="images/split_event02.png" width="800">
 
-As shown above, a test, whether the candidate point _B_ lies in the area bounded by the currently tested _edge_ and by the bisectors leading from the vertices at both ends of this line segment (red gradient), decides whether _B_ is a split event_B_ to be a split even. If it passes this test, store the point _B_ together with its distance to the opposite edge line and the vertex _V_ as split event (`_SplitEvent`) and add it to the result list of `next_event`.
+As shown above, a test, whether the candidate point _B_ lies in the area bounded by the currently tested _edge_ and by the bisectors leading from the vertices at both ends of this line segment (red gradient), decides whether _B_ is a split event. If it passes this test, store the point _B_ together with its distance to the opposite edge line and the vertex _V_ as split event (`_SplitEvent`) and add it to the result list of `next_event`.
 
 Finally, the method `next_event` returns the event from it result list, that has the smallest distance between the event position and the vertex position.

@@ -32,6 +32,12 @@ In addition, the following restrictions apply:
 * The square lengths of the edge  _d<sub>1</sub>_ into and _d<sub>2</sub>_ out of the dormer must be approximately equal. This is achieved by limiting the contrast to _abs_(_d<sub>1</sub>_-_d<sub>2</sub>_)/(_d<sub>1</sub>_+_d<sub>2</sub>_) < 0.35.
 * The edges on both sides of the dormer (the orange lines in the dormer wave image above, which will be merged later) must have a minimum length, depending on the direction of the rotation at their far ends. If they turn to the left ('_L_'), they must be at least 1.5 times the length of the base width, otherwise 0.125 of this length is sufficient. This is necessary to avoid conflicts with other skeleton edges.
 
-If all these conditions are met, a dormer sequence is accepted and stored by the indices _k_ to _k+3_ of the vertices and half the base width _w_ of the dormer, as shown below. A polygon may contain multiple dormers stored in the list `dormers`.
+If all these conditions are met, a dormer sequence is accepted and stored by the indices _k_ to _k+3_ of its vertices and the base width _w_ of the dormer, as shown below. A polygon may contain multiple dormers stored in the list `dormers`.
 
 <img src="images/dormer_event06.png" width="300">
+
+#### Creation the dormer event
+
+In the function `skeletonize`, after the detection of the dormers by `detectDormers`, all edge- and split-events are created by the `next_event` function of `_LAVertex` as `initialEvents`. Normally, the vertices of a dormer create split events for the vertices _V<sub>k</sub>_ and _V<sub>k+3</sub>_ and an edge event for the vertex _V<sub>k+1</sub>_. In the function `processDormers`, this is tested, and if it is the case, the intersection of the bisectors of the vertices _V<sub>k</sub>_ and _V<sub>k+3</sub>_ is constructed as position of the dormer event, and its distance is determined to as _w/2_. A list of the events of the vertices _V<sub>k</sub>_, _V<sub>k+3</sub>_ and  _V<sub>k+1</sub>_ is prepared. The position, its distance and the list of these events is stored as an instance of `DormerEvent` in a list `dormerEvents`.
+
+When it was possible to construct the dormer event, the four events from the vertices _V<sub>k</sub>_ to _V<sub>k+3</sub>_ are removed from `initialEvents`.
