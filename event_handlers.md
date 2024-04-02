@@ -1,4 +1,4 @@
-``# 7. The Event Handlers
+# 7. The Event Handlers
 
 #### The Event Queue
 
