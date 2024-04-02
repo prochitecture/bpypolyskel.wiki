@@ -1,4 +1,4 @@
-# 7. The Event Handlers
+``# 7. The Event Handlers
 
 #### The Event Queue
 
@@ -31,3 +31,19 @@ The split event holds the vertex _V_ as `vertex` (and its position as `vertex.po
 The process of the split event handler is demontrated in the right image above. The first step is to find a pair of vertices (_X_,_Y_) in all LAV's, that correspond to the endpoints of the opposite edge. If such a pair is found, the test for the point _B_ is repeated, as described for the method next_event of _LAV. The point _B_ must lie in the area bounded by the opposite edge and the bisectors leading from the vertices _X_ and _Y_ at both ends of this edge. This test is not drawn here. If no such pair is found, the split event failed and an equivalent edge event is expected to follow. The handler will return an empty result.
 
 Now, create two new vertices _V<sub>1</sub>_ and _V<sub>2</sub>_ with the same coordinates as the intersection point B (these are plotted slightly separated in the drawing for visualization. Vertex _V<sub>1</sub>_ is connected between the predecessor _M_ of _V_ and the vertex _X_. _V<sub>2</sub>_ is connected between the successor _N_ of _V_ and the vertex _Y_, which is a starting point of the opposite line segment (see all red connections).
+
+The `lav` of the split event is then removed from `SLAV` and new lavs (`new_lavs`) are created. It is possible, that the opposite edge belongs to a different `lav` than vertex  _V_ of the split event. In this case two lavs are merged, so the `new_lavs` becomes a list containing only the `lav` connected to _V<sub>1</sub>_. Otherwise, `new_lavs` consist of one `lav` connected to _V<sub>1</sub>_ and the other `lav` connected to _V<sub>2</sub>_. Finally, any `lav` that is longer than 2 vertices is appended to SLAV, otherwise the position of the vertex, that is not the first in the lav is added to the sinks list and the vertex is invalidated. For all  _V<sub>i</sub>_ that survived this procedure, their next_event function is called. If it returns an event, it is appended to the event list. The vertex of the split event is invalidated, a `Subtree` is constructed with its position and distance and the sinks. This tree is returned as a result, along with the event list.
+
+#### The Dormer Event Handler
+
+The four vertices of the dormer must be removed and the list of active vertices (`lav`) to be updated accordingly. The picture below illustrates this process, using the names from the code for better understanding.
+
+<img src="images/dormer_event_handler01.png" width="800">
+
+These vertices are invalidated at the end of the handler. Before that, two `Subtrees` (green and blue in the image below) are constructed from the edge and split events. The intersection point `p` of the bisectors of the split events `v_prev` and `v_next` is the source of the blue `Subtree`, while the positions of these events are its sinks.
+
+<img src="images/dormer_event_handler02.png" width="400">
+
+The green Subtree is almost already given by the edge event, which is stored as an attribute in the dormer event. Its source is the intersection point of this event, its sinks are its vertices `vertex_a` and `vertex_b` and the newly computed point `p`.
+
+Both Subtrees are returned as result, but the dormer event handler does not return a next event.
