@@ -1,19 +1,16 @@
 # 5. The List of Active Vertices LAV
 
 #### _LAV
-
 After initialization, the attribute `self.head` of the class `_LAV` holds a circular double-linked list of active vertices (LAV) of one contour of the polygon to be processed (its perimeter or one of the holes). The nodes of this linked list are instances of the class `_LAVertex`, which uses its attributes `self.prev` and `self.next` as forward and backward links of the list. The list is circular, so LAV needs only one anchor, `self.head`. Its attribute `self.lav` of the nodes is a back pointer to the instance of `_LAV`.
 
 The contents of LAV are the vertices of the currently active contour and are subject to change during the process, hence the name. A LAV can be initialized either by a list of edges (class `Edge2`) or by the linked list of another LAV, two class methods are provided for this. A method `unify` provides the possibility to cut out a part of the list between two vertices and glue these to one vertex.
 
 #### _LAVertex
-
 Instances of `_LAVertex` form the nodes of the list of active vertices in a `_LAV` instance. In addition, it holds self.point (its position), and references to the previous and next edges (plus their unit vectors, which are called *creator vectors*). Finally, it provides properties, like the bisector between its edges (an instance of `Ray2`) and the boolean `is_reflex`. The latter is true, if the inner angle of the contour is greater than 180°.
 
 The most important method of `_LAVertex` is `next_event`. This method analyzes the vertex and its edges and yields an edge event (`_EdgeEvent`), if the vertex is not reflex, or, possibly, a split event (`_SplitEvent`), if the vertex is reflex.
 
 #### The method `next_event()`
-
 The method creates always one or two edge events, as shown in the image below. If the vertex is reflex, an additional test may produce a split event. The method finally returns the event with the shortest distance (defined below).
 
 <img src="images/edge_event.png" width="400">
