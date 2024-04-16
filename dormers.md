@@ -33,7 +33,7 @@ If all these conditions are met, a dormer sequence is accepted and stored by the
 
 <img src="images/dormer_event06.png" width="300">
 
-#### Creation the dormer event
+#### Creation of the dormer event
 In the function `skeletonize`, after the detection of the dormers by `detectDormers`, all edge- and split-events are created by the `next_event` function of `_LAVertex` as `initialEvents`. Normally, the vertices of a dormer create split events for the vertices _V<sub>k</sub>_ and _V<sub>k+3</sub>_ and an edge event for the vertex _V<sub>k+1</sub>_. In the function `processDormers`, this is tested, and if it is the case, the intersection of the bisectors of the vertices _V<sub>k</sub>_ and _V<sub>k+3</sub>_ is constructed as position of the dormer event, and its distance is determined to as _w/2_. A list of the events of the vertices _V<sub>k</sub>_, _V<sub>k+3</sub>_ and  _V<sub>k+1</sub>_ is prepared. The position, its distance and the list of these events is stored as an instance of `DormerEvent` in a list `dormerEvents`.
 
 When it was possible to construct the dormer event, the four events from the vertices _V<sub>k</sub>_ to _V<sub>k+3</sub>_ are removed from `initialEvents`.
