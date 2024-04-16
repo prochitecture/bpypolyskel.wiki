@@ -14,7 +14,7 @@
     - [Getting OSM id of the footprints](testing#getting-osm-id-of-the-footprints)
     - [Downloading OSM footprints for the given ids](testing#downloading-osm-footprints-for-the-given-ids)
     - [Actually generating the automated tests for the OSM footprints](testing#actually-generating-the-automated-tests-for-the-osm-footprints)
-- [4. Process Flow within polygonize() and skeletonize()](#4-process-flow-within-polygonize-and-skeletonize)
+- [4. Process Flow within polygonize() and skeletonize()](process-workflow#4-process-flow-within-polygonize-and-skeletonize)
   - [4.1. polygonize()](process-workflow#41-polygonize)
     - [Preprocessing](process-workflow#preprocessing)
     - [Skeletonization](process-workflow#skeletonization)
