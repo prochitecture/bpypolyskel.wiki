@@ -30,7 +30,7 @@
   - [Why an extra event?](dormers#why-an-extra-event)
   - [Detection](dormers#detection)
   - [Creation of the dormer event](dormers#creation-the-dormer-event)
-- [7. The Event Handlers](event-handlers#7-the-event-handlers)
+- [7. The Event Handlers](event_handlers#7-the-event-handlers)
   - [The Event Queue](event-handlers#the-event-queue)
   - [The Event Handler Loop](event-handlers#the-event-handler-loop)
   - [The Edge Event Handler](event-handlers#the-edge-event-handler)
